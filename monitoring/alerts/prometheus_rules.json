@@ -1,0 +1,353 @@
+{
+ "apiVersion": "monitoring.coreos.com/v1",
+ "kind": "PrometheusRule",
+ "metadata": {
+  "name": "smart-hospital",
+  "namespace": "monitoring",
+  "labels": {
+   "release": "kps"
+  }
+ },
+ "spec": {
+  "groups": [
+   {
+    "name": "smart-hospital.slo",
+    "interval": "30s",
+    "rules": [
+     {
+      "record": "slo:gateway_availability:ratio_rate5m",
+      "expr": "sum(rate(http_server_requests_total{service=\"api-gateway\",status!~\"5..\"}[5m])) / sum(rate(http_server_requests_total{service=\"api-gateway\"}[5m]))"
+     },
+     {
+      "record": "slo:gateway_availability:ratio_rate1h",
+      "expr": "sum(rate(http_server_requests_total{service=\"api-gateway\",status!~\"5..\"}[1h])) / sum(rate(http_server_requests_total{service=\"api-gateway\"}[1h]))"
+     },
+     {
+      "record": "slo:gateway_availability:ratio_rate30d",
+      "expr": "sum(increase(http_server_requests_total{service=\"api-gateway\",status!~\"5..\"}[30d])) / sum(increase(http_server_requests_total{service=\"api-gateway\"}[30d]))"
+     },
+     {
+      "record": "slo:gateway_availability:burn_rate5m",
+      "expr": "(1 - slo:gateway_availability:ratio_rate5m) / 0.0050"
+     },
+     {
+      "record": "slo:gateway_availability:burn_rate1h",
+      "expr": "(1 - slo:gateway_availability:ratio_rate1h) / 0.0050"
+     },
+     {
+      "record": "slo:gateway_latency:ratio_rate5m",
+      "expr": "sum(rate(http_server_request_duration_seconds_bucket{service=\"api-gateway\",le=\"0.8\"}[5m])) / sum(rate(http_server_request_duration_seconds_count{service=\"api-gateway\"}[5m]))"
+     },
+     {
+      "record": "slo:critical_lab_ack:ratio_rate1d",
+      "expr": "sum(increase(sh_lab_critical_ack_seconds_bucket{le=\"600\"}[1d])) / sum(increase(sh_lab_critical_ack_seconds_count[1d]))"
+     }
+    ]
+   },
+   {
+    "name": "smart-hospital.alerts",
+    "rules": [
+     {
+      "alert": "ServiceDown",
+      "expr": "up{namespace=\"smart-hospital\"} == 0",
+      "for": "2m",
+      "labels": {
+       "severity": "critical",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.pod }} is not scrapeable",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#service-down"
+      }
+     },
+     {
+      "alert": "HighErrorRate",
+      "expr": "sum by (service) (rate(http_server_requests_total{status=~\"5..\"}[5m])) / sum by (service) (rate(http_server_requests_total[5m])) > 0.05",
+      "for": "5m",
+      "labels": {
+       "severity": "critical",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.service }} 5xx ratio {{ $value | humanizePercentage }}",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#high-error-rate"
+      }
+     },
+     {
+      "alert": "HighLatencyP95",
+      "expr": "histogram_quantile(0.95, sum by (le, service) (rate(http_server_request_duration_seconds_bucket[5m]))) > 1.5",
+      "for": "5m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.service }} p95 latency {{ $value | humanizeDuration }}",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#high-latency"
+      }
+     },
+     {
+      "alert": "CriticalLabUnacknowledged",
+      "expr": "sh_lab_critical_oldest_unacked_seconds > 900",
+      "for": "1m",
+      "labels": {
+       "severity": "critical",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "A critical lab value has been unacknowledged for {{ $value | humanizeDuration }}",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#critical-lab-unacked"
+      }
+     },
+     {
+      "alert": "EventsDeadLettered",
+      "expr": "sum by (event_type, service) (increase(sh_events_dead_lettered_total[10m])) > 0",
+      "for": "0m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.service }} dead-lettered {{ $labels.event_type }}",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#dead-letter"
+      }
+     },
+     {
+      "alert": "DeadLetterQueueBacklog",
+      "expr": "sum by (queue) (rabbitmq_detailed_queue_messages{queue=~\".*\\\\.dlq\"}) > 0",
+      "for": "5m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "DLQ {{ $labels.queue }} holds {{ $value }} messages",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#dead-letter"
+      }
+     },
+     {
+      "alert": "OutboxBacklog",
+      "expr": "max by (service) (sh_outbox_oldest_pending_seconds) > 120",
+      "for": "5m",
+      "labels": {
+       "severity": "critical",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.service }} outbox oldest unsent row {{ $value | humanizeDuration }}",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#outbox-backlog"
+      }
+     },
+     {
+      "alert": "CircuitBreakerOpen",
+      "expr": "max by (service, target) (sh_circuit_breaker_open) == 1",
+      "for": "2m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.service }} -> {{ $labels.target }} circuit open",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#circuit-open"
+      }
+     },
+     {
+      "alert": "OPDWaitTooLong",
+      "expr": "histogram_quantile(0.9, sum by (le, department) (rate(sh_opd_wait_seconds_bucket[30m]))) > 2700",
+      "for": "15m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.department }} p90 OPD wait {{ $value | humanizeDuration }}",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#opd-wait"
+      }
+     },
+     {
+      "alert": "BedOccupancyHigh",
+      "expr": "max by (ward) (sh_beds_occupancy_ratio) > 0.9",
+      "for": "15m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.ward }} occupancy {{ $value | humanizePercentage }}",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#bed-occupancy"
+      }
+     },
+     {
+      "alert": "PharmacyStockLow",
+      "expr": "increase(sh_pharmacy_stock_low_total[1h]) > 0",
+      "for": "0m",
+      "labels": {
+       "severity": "info",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.category }} stock below reorder level",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#stock-low"
+      }
+     },
+     {
+      "alert": "NotificationFailures",
+      "expr": "sum(rate(sh_notifications_total{status=\"failed\"}[15m])) / sum(rate(sh_notifications_total[15m])) > 0.1",
+      "for": "10m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "Notification failure ratio {{ $value | humanizePercentage }}",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#notification-failures"
+      }
+     },
+     {
+      "alert": "LLMErrors",
+      "expr": "sum(increase(sh_llm_errors_total[10m])) > 5",
+      "for": "0m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "Azure OpenAI errors in the last 10m: {{ $value }}",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#llm-errors"
+      }
+     },
+     {
+      "alert": "LLMDailyCostHigh",
+      "expr": "sum(increase(sh_llm_cost_usd_total[24h])) > 5",
+      "for": "0m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "LLM spend last 24h ${{ $value }}",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#llm-cost"
+      }
+     },
+     {
+      "alert": "ApprovalBacklog",
+      "expr": "sum by (agent) (sh_agent_approvals_pending) > 10",
+      "for": "30m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.agent }} has {{ $value }} approvals waiting",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#approval-backlog"
+      }
+     },
+     {
+      "alert": "GuardrailBlockSpike",
+      "expr": "sum(increase(sh_agent_guardrail_blocks_total[15m])) > 20",
+      "for": "0m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "Guardrails blocked {{ $value }} requests in 15m",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#guardrail-spike"
+      }
+     },
+     {
+      "alert": "AuthFailureSpike",
+      "expr": "sum(increase(sh_auth_failures_total[5m])) > 30",
+      "for": "0m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $value }} auth failures in 5m",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#auth-failures"
+      }
+     },
+     {
+      "alert": "AfterHoursRecordAccess",
+      "expr": "sum(increase(sh_audit_events_total{after_hours=\"true\",action=~\"view.*\"}[1h])) > 50",
+      "for": "0m",
+      "labels": {
+       "severity": "info",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "Unusual after-hours record access volume",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#after-hours-access"
+      }
+     },
+     {
+      "alert": "ErrorBudgetBurnFast",
+      "expr": "slo:gateway_availability:burn_rate1h > 14.4 and slo:gateway_availability:burn_rate5m > 14.4",
+      "for": "2m",
+      "labels": {
+       "severity": "critical",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "Gateway availability SLO burning error budget 14x",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#slo-burn"
+      }
+     },
+     {
+      "alert": "DeploymentUnavailable",
+      "expr": "kube_deployment_status_replicas_available{namespace=\"smart-hospital\"} == 0",
+      "for": "1m",
+      "labels": {
+       "severity": "critical",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.deployment }} has no available replicas",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#service-down"
+      }
+     },
+     {
+      "alert": "QueueBacklog",
+      "expr": "max by (queue) (rabbitmq_detailed_queue_messages{queue!~\".*\\\\.dlq|evidence-tap\"}) > 10",
+      "for": "2m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "Queue {{ $labels.queue }} backlog {{ $value }} messages (consumer down or slow)",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#outbox-backlog"
+      }
+     },
+     {
+      "alert": "DatabaseSlow",
+      "expr": "histogram_quantile(0.95, sum by (le, service) (rate(sh_db_query_duration_seconds_bucket[5m]))) > 0.5",
+      "for": "2m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.service }} DB statement p95 {{ $value | humanizeDuration }}",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#high-latency"
+      }
+     },
+     {
+      "alert": "PodRestarting",
+      "expr": "increase(kube_pod_container_status_restarts_total{namespace=\"smart-hospital\"}[15m]) > 2",
+      "for": "0m",
+      "labels": {
+       "severity": "warning",
+       "team": "citycare"
+      },
+      "annotations": {
+       "summary": "{{ $labels.pod }} restarted {{ $value }} times",
+       "runbook_url": "https://github.com/citycare/smart-hospital/blob/main/monitoring/runbook.md#pod-restarts"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

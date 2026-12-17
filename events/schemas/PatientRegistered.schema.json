@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "PatientRegistered",
+ "type": "object",
+ "properties": {
+  "event_id": {
+   "type": "string"
+  },
+  "event_type": {
+   "const": "PatientRegistered"
+  },
+  "event_version": {
+   "type": "integer"
+  },
+  "occurred_at": {
+   "type": "string"
+  },
+  "producer": {
+   "type": "string"
+  },
+  "correlation_id": {
+   "type": "string"
+  },
+  "traceparent": {
+   "type": "string"
+  },
+  "patient_ref": {
+   "type": "string"
+  },
+  "data": {
+   "type": "object",
+   "properties": {
+    "patient_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "patient_id"
+   ]
+  }
+ },
+ "required": [
+  "correlation_id",
+  "data",
+  "event_id",
+  "event_type",
+  "event_version",
+  "occurred_at",
+  "patient_ref",
+  "producer",
+  "traceparent"
+ ]
+}

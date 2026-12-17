@@ -1,0 +1,26 @@
+$ kubectl -n smart-hospital get pods -o wide
+NAME                                       READY   STATUS    RESTARTS   AGE    IP             NODE                                NOMINATED NODE   READINESS GATES
+agent-billing-insurance-57bdcc9dd5-mkmm6   1/1     Running   0          13m    10.244.0.191   aks-nodepool1-24257343-vmss000000   <none>           <none>
+agent-clinical-docs-76c77bb8ff-c8896       1/1     Running   0          13m    10.244.1.79    aks-nodepool1-24257343-vmss000001   <none>           <none>
+agent-concierge-ff6489449-9tkg8            1/1     Running   0          13m    10.244.1.236   aks-nodepool1-24257343-vmss000001   <none>           <none>
+agent-lab-results-586bb56d65-xc4fj         1/1     Running   0          13m    10.244.0.185   aks-nodepool1-24257343-vmss000000   <none>           <none>
+agent-operations-6db47c7ddf-hlssb          1/1     Running   0          13m    10.244.1.74    aks-nodepool1-24257343-vmss000001   <none>           <none>
+agent-pharmacy-safety-7c75c4f75c-mgggr     1/1     Running   0          13m    10.244.1.8     aks-nodepool1-24257343-vmss000001   <none>           <none>
+agent-triage-586fcf9b45-mtwd5              1/1     Running   0          13m    10.244.0.171   aks-nodepool1-24257343-vmss000000   <none>           <none>
+appointment-67b9bd67d6-5hvzl               1/1     Running   0          12m    10.244.0.40    aks-nodepool1-24257343-vmss000000   <none>           <none>
+appointment-67b9bd67d6-x6czd               1/1     Running   0          13m    10.244.1.222   aks-nodepool1-24257343-vmss000001   <none>           <none>
+bed-ward-f6d8fb685-ghxv7                   1/1     Running   0          13m    10.244.0.246   aks-nodepool1-24257343-vmss000000   <none>           <none>
+billing-5c9454ccd9-97cpw                   1/1     Running   0          13m    10.244.1.73    aks-nodepool1-24257343-vmss000001   <none>           <none>
+doctor-staff-67d6b4d864-xfrzz              1/1     Running   0          13m    10.244.0.209   aks-nodepool1-24257343-vmss000000   <none>           <none>
+emr-5764d4d89d-2g7jx                       1/1     Running   0          13m    10.244.0.103   aks-nodepool1-24257343-vmss000000   <none>           <none>
+gateway-78474c948-jkgnz                    1/1     Running   0          12m    10.244.0.155   aks-nodepool1-24257343-vmss000000   <none>           <none>
+gateway-78474c948-z5pqd                    1/1     Running   0          12m    10.244.1.143   aks-nodepool1-24257343-vmss000001   <none>           <none>
+identity-686bcf59df-5d2x9                  1/1     Running   0          13m    10.244.1.115   aks-nodepool1-24257343-vmss000001   <none>           <none>
+identity-686bcf59df-87tfj                  1/1     Running   0          12m    10.244.0.162   aks-nodepool1-24257343-vmss000000   <none>           <none>
+lab-5dfdd5c6bb-2pmfw                       1/1     Running   0          13m    10.244.1.57    aks-nodepool1-24257343-vmss000001   <none>           <none>
+notification-55599588f8-7gdkk              1/1     Running   0          13m    10.244.1.53    aks-nodepool1-24257343-vmss000001   <none>           <none>
+orchestrator-f9b98c7f4-ffcvs               1/1     Running   0          13m    10.244.0.21    aks-nodepool1-24257343-vmss000000   <none>           <none>
+patient-67ff9d89db-r8pjx                   1/1     Running   0          13m    10.244.1.120   aks-nodepool1-24257343-vmss000001   <none>           <none>
+pharmacy-5985794bb5-vqh4n                  1/1     Running   0          13m    10.244.0.37    aks-nodepool1-24257343-vmss000000   <none>           <none>
+postgres-0                                 1/1     Running   0          122m   10.244.0.2     aks-nodepool1-24257343-vmss000000   <none>           <none>
+rabbitmq-54d44886df-pkf77                  1/1     Running   0          122m   10.244.1.197   aks-nodepool1-24257343-vmss000001   <none>           <none>

@@ -1,0 +1,36 @@
+{
+ "event_id": "5aecab86c12b4065b9597119c8554399",
+ "event_type": "PrescriptionIssued",
+ "event_version": 1,
+ "occurred_at": "2026-12-17T10:54:02.997116+00:00",
+ "producer": "emr-service",
+ "correlation_id": "c-aebe11622a",
+ "traceparent": "00-a3bbb22c9656dab06473718ce61bcd05-719f677921d8cbf2-01",
+ "patient_ref": "p_8471986a58",
+ "data": {
+  "prescription_id": "RX-2AE6B613",
+  "encounter_id": "E-A1C3A80E",
+  "patient_id": "P-1011",
+  "doctor_id": "D-101",
+  "items": [
+   {
+    "drug_id": "DR-WARF",
+    "name": "Warfarin 5mg",
+    "dose": "5 mg",
+    "dose_mg": 5.0,
+    "frequency_per_day": 1,
+    "days": 5,
+    "qty": 5
+   },
+   {
+    "drug_id": "DR-IBU",
+    "name": "Ibuprofen 400mg",
+    "dose": "400 mg",
+    "dose_mg": 400.0,
+    "frequency_per_day": 3,
+    "days": 3,
+    "qty": 9
+   }
+  ]
+ }
+}

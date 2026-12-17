@@ -1,0 +1,13 @@
+{
+ "event_id": "3bb7f04a031744f79b9df95c06549747",
+ "event_type": "PatientRegistered",
+ "event_version": 1,
+ "occurred_at": "2026-12-17T10:49:03.797444+00:00",
+ "producer": "patient-service",
+ "correlation_id": "c-b2e7c28e91",
+ "traceparent": "00-659b634cf976d80f5f15347494fb23c0-a2b64d80d26d7efe-01",
+ "patient_ref": "p_9d86f945d3",
+ "data": {
+  "patient_id": "P-1010"
+ }
+}

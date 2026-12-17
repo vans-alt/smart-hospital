@@ -1,0 +1,7 @@
+config:
+  clients: [{ url: "http://loki.monitoring:3100/loki/api/v1/push" }]
+  snippets:
+    pipelineStages:
+      - cri: {}
+      - json: { expressions: { level: level, event: event, service: service } }
+      - labels: { level: "", event: "" }

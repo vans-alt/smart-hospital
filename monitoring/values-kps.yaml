@@ -1,0 +1,63 @@
+# kube-prometheus-stack (release name: kps, namespace: monitoring)
+fullnameOverride: kps
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    podMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources: { requests: { cpu: 200m, memory: 1Gi } }
+    storageSpec:
+      volumeClaimTemplate:
+        spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: 20Gi } } }
+alertmanager:
+  config:
+    global: { resolve_timeout: 5m }
+    route:
+      receiver: hospital-webhook
+      group_by: [alertname, service]
+      group_wait: 30s
+      group_interval: 5m
+      repeat_interval: 4h
+      routes:
+        - matchers: ['alertname = "Watchdog"']
+          receiver: "null"
+        - matchers: ['severity = "critical"']
+          receiver: hospital-webhook
+          group_wait: 10s
+    receivers:
+      - name: "null"
+      - name: hospital-webhook
+        webhook_configs:
+          - url: http://notification.smart-hospital:8000/v1/alerts/webhook
+            send_resolved: true
+grafana:
+  adminPassword: __GRAFANA_PASSWORD__
+  service: { type: LoadBalancer }
+  defaultDashboardsTimezone: browser
+  sidecar:
+    dashboards: { enabled: true, label: grafana_dashboard, searchNamespace: ALL, folderAnnotation: grafana_folder, provider: { foldersFromFilesStructure: false } }
+  additionalDataSources:
+    - name: Loki
+      uid: loki
+      type: loki
+      url: http://loki.monitoring:3100
+      jsonData:
+        derivedFields:
+          - name: trace_id
+            matcherRegex: '"trace_id":\s*"(\w+)"'
+            url: "$${__value.raw}"
+            datasourceUid: tempo
+    - name: Tempo
+      uid: tempo
+      type: tempo
+      url: http://tempo.monitoring:3200
+      jsonData:
+        tracesToLogsV2: { datasourceUid: loki, filterByTraceID: true, spanStartTimeShift: -5m, spanEndTimeShift: 5m }
+        serviceMap: { datasourceUid: prometheus }
+        nodeGraph: { enabled: true }
+# AKS manages the control plane; these components are not scrapeable and would raise false alerts
+kubeScheduler: { enabled: false }
+kubeControllerManager: { enabled: false }
+kubeProxy: { enabled: false }
+kubeEtcd: { enabled: false }

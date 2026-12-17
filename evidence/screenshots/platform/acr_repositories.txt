@@ -1,0 +1,15 @@
+$ az acr repository list -n acrsmarthosp10244 -o table
+Result
+---------------
+sh-agents
+sh-appointment
+sh-bed-ward
+sh-billing
+sh-doctor-staff
+sh-emr
+sh-gateway
+sh-identity
+sh-lab
+sh-notification
+sh-patient
+sh-pharmacy

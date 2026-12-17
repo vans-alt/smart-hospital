@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+infra/azure/.env
+infra/azure/*.log
+k8s/generated/
+node_modules/
+.pytest_cache/
+infra/azure/grafana.env
+k8s/generated/
+monitoring/generated/
+__pycache__/
+.pytest_cache/
+agents/evaluation/results.json
+.env

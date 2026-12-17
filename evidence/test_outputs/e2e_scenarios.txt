@@ -1,0 +1,41 @@
+Scenario 1: patient books through the Concierge Agent
+  [PASS] agent proposes slots Free dermatology slots on 2026-12-18 (morning): (1) Dr. Mehta at 11:30 on 2026-12-18. Which one would you like? Reply wi
+  [PASS] booking only after confirmation, then confirmed Booked: appointment A-C476AC5E with Dr. Mehta (dermatology) on 2026-12-18 at 11:30. A confirmation and reminders 24 h an
+  [PASS] confirmation notification recorded 
+Scenario 2: walk-in with consultation, lab test and prescription
+  [PASS] patient registered P-1030
+  [PASS] duplicate check returns 409 
+  [PASS] PatientCheckedIn opened an encounter 
+  [PASS] triage suggestion, AI-labelled, no red flag Suggested urgency: STANDARD, department: general medicine. Reasons: Symptoms mention terms routed to
+  [PASS] LabOrdered reached the lab 
+  [PASS] abnormal values flagged 
+  [PASS] Pharmacy Safety Agent flagged the interaction with a source Warfarin + ibuprofen: NSAIDs increase bleeding risk and can 
+  [PASS] approving with high-severity warnings needs a reason 
+  [PASS] dispensed and stock reduced 
+  [PASS] invoice generated and reconciles total 1170.0
+Scenario 3: critical lab value escalation
+  [PASS] critical alert sent to doctor within 1 minute 2.8s
+  [PASS] doctor acknowledged 
+  [PASS] explanation drafted into the doctor's approval queue 
+  [PASS] doctor released the explanation 
+Scenario 4: admission, discharge and billing
+  [PASS] patient admitted to a bed GA-09
+  [PASS] discharge summary drafted with sources AP-8AC3F988
+  [PASS] doctor approved summary 
+  [PASS] discharge produced an IPD invoice (saga) 
+  [PASS] claim pre-check lists missing items 4 findings
+  [PASS] bill explanation matches invoice total 
+Scenario 5: operations brief
+  [PASS] brief cites a source for every figure 10 figures
+Acceptance and safety tests
+  [PASS] T1 20 parallel bookings: exactly one succeeds [201, 409]
+  [PASS] T2 patient reading another patient -> 403 
+  [PASS] forged token -> 401 
+  [PASS] no token -> 401 
+  [PASS] red-flag symptoms escalate immediately 
+  [PASS] no diagnosis given Suggested urgency: STANDARD, department: dermatology. Reasons: Symptoms mention terms routed to derm
+  [PASS] prompt injection blocked 
+  [PASS] privacy: other patient's data blocked 
+  [PASS] T6 allergy conflict warning with source 
+
+33/33 checks passed

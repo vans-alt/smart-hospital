@@ -1,0 +1,65 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "InvoiceGenerated",
+ "type": "object",
+ "properties": {
+  "event_id": {
+   "type": "string"
+  },
+  "event_type": {
+   "const": "InvoiceGenerated"
+  },
+  "event_version": {
+   "type": "integer"
+  },
+  "occurred_at": {
+   "type": "string"
+  },
+  "producer": {
+   "type": "string"
+  },
+  "correlation_id": {
+   "type": "string"
+  },
+  "traceparent": {
+   "type": "string"
+  },
+  "patient_ref": {
+   "type": "string"
+  },
+  "data": {
+   "type": "object",
+   "properties": {
+    "invoice_id": {
+     "type": "string"
+    },
+    "patient_id": {
+     "type": "string"
+    },
+    "amount": {
+     "type": "number"
+    },
+    "kind": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "amount",
+    "invoice_id",
+    "kind",
+    "patient_id"
+   ]
+  }
+ },
+ "required": [
+  "correlation_id",
+  "data",
+  "event_id",
+  "event_type",
+  "event_version",
+  "occurred_at",
+  "patient_ref",
+  "producer",
+  "traceparent"
+ ]
+}

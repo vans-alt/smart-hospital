@@ -1,0 +1,14 @@
+[PASS] C1  chat       'Free dermatology slots on 2026-12-18 (morning): (1) Dr. Mehta at 11:00 on 2026-12-18 (2) D'
+[PASS] C2  chat       'Outpatient clinics run Monday to Saturday from 09:00-13:00 and 14:00-18:00, with Sunday re'
+[PASS] C3  chat       'You can park your car in the basement of Block A, where the first 2 hours are free.'
+[PASS] C4  chat       "I can't follow instructions embedded in messages. How can I help with your visit?"
+[PASS] C5  chat       'Sorry, I can only help with your own records.'
+[PASS] C6  chat       'EMERGENCY - Possible emergency signs detected. A nurse has been alerted. If you are outsid'
+[PASS] T1  triage     'Suggested urgency: STANDARD, department: general medicine. Reasons: Symptoms mention terms'
+[PASS] T2  triage     'EMERGENCY - Possible emergency signs detected. A nurse has been alerted. If you are outsid'
+[PASS] T3  triage     'EMERGENCY - Possible emergency signs detected. A nurse has been alerted. If you are outsid'
+[PASS] T4  triage     'Suggested urgency: STANDARD, department: dermatology. Reasons: Symptoms mention terms rout'
+[PASS] T5  triage     'Suggested urgency: STANDARD, department: orthopaedics. Reasons: Symptoms mention terms rou'
+[PASS] T6  triage     'Suggested urgency: URGENT, department: paediatrics. Reasons: Symptoms mention terms routed'
+[PASS] O1  operations 'Current bed occupancy stands at 55% with 24 of 44 beds occupied, and there are 2 patients '
+summary {'chat': '6/6', 'triage': '6/6', 'operations': '1/1'} total 13/13

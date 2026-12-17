@@ -1,0 +1,92 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "LabResultReady",
+ "type": "object",
+ "properties": {
+  "event_id": {
+   "type": "string"
+  },
+  "event_type": {
+   "const": "LabResultReady"
+  },
+  "event_version": {
+   "type": "integer"
+  },
+  "occurred_at": {
+   "type": "string"
+  },
+  "producer": {
+   "type": "string"
+  },
+  "correlation_id": {
+   "type": "string"
+  },
+  "traceparent": {
+   "type": "string"
+  },
+  "patient_ref": {
+   "type": "string"
+  },
+  "data": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string"
+    },
+    "patient_id": {
+     "type": "string"
+    },
+    "encounter_id": {
+     "type": "string"
+    },
+    "doctor_id": {
+     "type": "string"
+    },
+    "result_ref": {
+     "type": "string"
+    },
+    "abnormal": {
+     "type": "boolean"
+    },
+    "tests": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "price": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "code",
+       "price"
+      ]
+     }
+    }
+   },
+   "required": [
+    "abnormal",
+    "doctor_id",
+    "encounter_id",
+    "order_id",
+    "patient_id",
+    "result_ref",
+    "tests"
+   ]
+  }
+ },
+ "required": [
+  "correlation_id",
+  "data",
+  "event_id",
+  "event_type",
+  "event_version",
+  "occurred_at",
+  "patient_ref",
+  "producer",
+  "traceparent"
+ ]
+}

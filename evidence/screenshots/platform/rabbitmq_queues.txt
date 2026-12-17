@@ -1,0 +1,19 @@
+$ kubectl -n smart-hospital exec deploy/rabbitmq -- rabbitmqctl list_queues name type messages consumers arguments
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	type	messages	consumers	arguments
+lab	quorum	0	1	[{"x-queue-type","quorum"},{"x-dead-letter-exchange","hospital-events.dlx"},{"x-dead-letter-routing-key","lab"},{"x-delivery-limit",5}]
+notification	quorum	0	1	[{"x-queue-type","quorum"},{"x-dead-letter-exchange","hospital-events.dlx"},{"x-dead-letter-routing-key","notification"},{"x-delivery-limit",5}]
+doctor-staff.dlq	quorum	0	0	[{"x-queue-type","quorum"}]
+billing.dlq	quorum	0	0	[{"x-queue-type","quorum"}]
+evidence-tap	classic	131	0	[{"x-max-length",2000}]
+emr.dlq	quorum	0	0	[{"x-queue-type","quorum"}]
+orchestrator	quorum	0	1	[{"x-queue-type","quorum"},{"x-dead-letter-exchange","hospital-events.dlx"},{"x-dead-letter-routing-key","orchestrator"},{"x-delivery-limit",5}]
+doctor-staff	quorum	0	1	[{"x-queue-type","quorum"},{"x-dead-letter-exchange","hospital-events.dlx"},{"x-dead-letter-routing-key","doctor-staff"},{"x-delivery-limit",5}]
+lab.dlq	quorum	0	0	[{"x-queue-type","quorum"}]
+billing	quorum	0	1	[{"x-queue-type","quorum"},{"x-dead-letter-exchange","hospital-events.dlx"},{"x-dead-letter-routing-key","billing"},{"x-delivery-limit",5}]
+pharmacy	quorum	0	1	[{"x-queue-type","quorum"},{"x-dead-letter-exchange","hospital-events.dlx"},{"x-dead-letter-routing-key","pharmacy"},{"x-delivery-limit",5}]
+orchestrator.dlq	quorum	0	0	[{"x-queue-type","quorum"}]
+notification.dlq	quorum	0	0	[{"x-queue-type","quorum"}]
+pharmacy.dlq	quorum	0	0	[{"x-queue-type","quorum"}]
+emr	quorum	0	1	[{"x-queue-type","quorum"},{"x-dead-letter-exchange","hospital-events.dlx"},{"x-dead-letter-routing-key","emr"},{"x-delivery-limit",5}]

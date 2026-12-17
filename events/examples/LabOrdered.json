@@ -1,0 +1,19 @@
+{
+ "event_id": "ccf62101670c48b0bd38964781cf5cc9",
+ "event_type": "LabOrdered",
+ "event_version": 1,
+ "occurred_at": "2026-12-17T10:49:09.453846+00:00",
+ "producer": "emr-service",
+ "correlation_id": "c-2319bf5160",
+ "traceparent": "00-5ab67fbb888867d45ee7a0e14273d5a3-0ec597ca55d4b44c-01",
+ "patient_ref": "p_9f306339e6",
+ "data": {
+  "order_id": "L-9ED71D00",
+  "encounter_id": "E-7061D789",
+  "patient_id": "P-1001",
+  "tests": [
+   "K"
+  ],
+  "doctor_id": "D-101"
+ }
+}

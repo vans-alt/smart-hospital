@@ -1,0 +1,29 @@
+{
+ "event_id": "e06d9ba5d7a641cb9f290f2a5458be83",
+ "event_type": "MedicationDispensed",
+ "event_version": 1,
+ "occurred_at": "2026-12-17T10:54:12.967702+00:00",
+ "producer": "pharmacy-service",
+ "correlation_id": "c-c42227e97f",
+ "traceparent": "00-09d87db81a2794d54e27a58b56e5ea8f-cbe5b97287025beb-01",
+ "patient_ref": "p_8471986a58",
+ "data": {
+  "prescription_id": "RX-2AE6B613",
+  "patient_id": "P-1011",
+  "encounter_id": "E-A1C3A80E",
+  "items": [
+   {
+    "drug_id": "DR-WARF",
+    "name": "Warfarin 5mg",
+    "qty": 5,
+    "unit_price": 6.0
+   },
+   {
+    "drug_id": "DR-IBU",
+    "name": "Ibuprofen 400mg",
+    "qty": 9,
+    "unit_price": 3.5
+   }
+  ]
+ }
+}

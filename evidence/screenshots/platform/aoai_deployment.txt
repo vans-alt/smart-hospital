@@ -1,0 +1,4 @@
+$ az cognitiveservices account deployment list -g Sample -n aoai-smarthosp10244 --query "[].{name:name,model:properties.model.name,version:properties.model.version,sku:sku.name,capacity:sku.capacity}" -o table
+Name    Model         Version     Sku             Capacity
+------  ------------  ----------  --------------  ----------
+chat    gpt-4.1-mini  2025-04-14  GlobalStandard  10

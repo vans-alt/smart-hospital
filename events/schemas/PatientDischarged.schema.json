@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "PatientDischarged",
+ "type": "object",
+ "properties": {
+  "event_id": {
+   "type": "string"
+  },
+  "event_type": {
+   "const": "PatientDischarged"
+  },
+  "event_version": {
+   "type": "integer"
+  },
+  "occurred_at": {
+   "type": "string"
+  },
+  "producer": {
+   "type": "string"
+  },
+  "correlation_id": {
+   "type": "string"
+  },
+  "traceparent": {
+   "type": "string"
+  },
+  "patient_ref": {
+   "type": "string"
+  },
+  "data": {
+   "type": "object",
+   "properties": {
+    "admission_id": {
+     "type": "string"
+    },
+    "patient_id": {
+     "type": "string"
+    },
+    "bed_id": {
+     "type": "string"
+    },
+    "ward_id": {
+     "type": "string"
+    },
+    "days": {
+     "type": "integer"
+    },
+    "rate_per_day": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "admission_id",
+    "bed_id",
+    "days",
+    "patient_id",
+    "rate_per_day",
+    "ward_id"
+   ]
+  }
+ },
+ "required": [
+  "correlation_id",
+  "data",
+  "event_id",
+  "event_type",
+  "event_version",
+  "occurred_at",
+  "patient_ref",
+  "producer",
+  "traceparent"
+ ]
+}

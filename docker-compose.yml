@@ -1,0 +1,96 @@
+# Local development stack: docker compose up --build   ->  http://localhost:8088
+x-svc: &svc
+  restart: unless-stopped
+  depends_on: [postgres, rabbitmq]
+x-env: &env
+  EVENT_BUS: rabbitmq
+  RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+  IDENTITY_URL: http://identity:8000
+  SERVICE_USER: svc-system
+  SERVICE_PASSWORD: ${SERVICE_PASSWORD}
+  PATIENT_REF_HMAC_KEY: ${PATIENT_REF_HMAC_KEY}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ""
+  LOG_LEVEL: INFO
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: "${PG_PASSWORD}" }
+    ports: ["5432:5432"]
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    ports: ["5672:5672", "15672:15672", "15692:15692"]
+
+  identity:
+    <<: *svc
+    build: { context: ., dockerfile: services/identity/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: identity-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/identity" }
+  patient:
+    <<: *svc
+    build: { context: ., dockerfile: services/patient/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: patient-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/patient" }
+  doctor-staff:
+    <<: *svc
+    build: { context: ., dockerfile: services/doctor_staff/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: doctor-staff-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/doctor_staff",
+                   SUBSCRIPTION_NAME: doctor-staff, SUBSCRIBE_TO: "AppointmentBooked,AppointmentRescheduled,AppointmentCancelled" }
+  appointment:
+    <<: *svc
+    build: { context: ., dockerfile: services/appointment/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: appointment-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/appointment" }
+  emr:
+    <<: *svc
+    build: { context: ., dockerfile: services/emr/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: emr-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/emr",
+                   SUBSCRIPTION_NAME: emr, SUBSCRIBE_TO: "PatientCheckedIn,LabResultReady,MedicationDispensed,PatientAdmitted,PatientDischarged" }
+  lab:
+    <<: *svc
+    build: { context: ., dockerfile: services/lab/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: lab-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/lab",
+                   SUBSCRIPTION_NAME: lab, SUBSCRIBE_TO: LabOrdered }
+  pharmacy:
+    <<: *svc
+    build: { context: ., dockerfile: services/pharmacy/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: pharmacy-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/pharmacy",
+                   SUBSCRIPTION_NAME: pharmacy, SUBSCRIBE_TO: PrescriptionIssued }
+  billing:
+    <<: *svc
+    build: { context: ., dockerfile: services/billing/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: billing-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/billing",
+                   SUBSCRIPTION_NAME: billing, SUBSCRIBE_TO: "PatientRegistered,EncounterClosed,LabResultReady,MedicationDispensed,PatientAdmitted,PatientDischarged" }
+  bed-ward:
+    <<: *svc
+    build: { context: ., dockerfile: services/bed_ward/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: bed-ward-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/bed_ward" }
+  notification:
+    <<: *svc
+    build: { context: ., dockerfile: services/notification/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: notification-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/notification",
+                   SUBSCRIPTION_NAME: notification,
+                   SUBSCRIBE_TO: "PatientRegistered,AppointmentBooked,AppointmentRescheduled,AppointmentCancelled,LabResultReady,CriticalLabValueDetected,StockBelowReorderLevel,PatientAdmitted,PatientDischarged,InvoiceGenerated,PaymentReceived" }
+  orchestrator:
+    <<: *svc
+    build: { context: ., dockerfile: agents/Dockerfile }
+    environment:
+      <<: *env
+      SERVICE_NAME: orchestrator-agent
+      AGENT_NAME: all
+      DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/agents"
+      SUBSCRIPTION_NAME: agents
+      SUBSCRIBE_TO: "CriticalLabValueDetected,LabResultReady,PrescriptionIssued,EncounterClosed"
+      A2A_CONCIERGE_URL: http://orchestrator:8000/agents/concierge
+      A2A_TRIAGE_URL: http://orchestrator:8000/agents/triage
+      A2A_CLINICAL_DOCS_URL: http://orchestrator:8000/agents/clinical_docs
+      A2A_LAB_RESULTS_URL: http://orchestrator:8000/agents/lab_results
+      A2A_PHARMACY_SAFETY_URL: http://orchestrator:8000/agents/pharmacy_safety
+      A2A_BILLING_INSURANCE_URL: http://orchestrator:8000/agents/billing_insurance
+      A2A_OPERATIONS_URL: http://orchestrator:8000/agents/operations
+      AOAI_ENDPOINT: ${AOAI_ENDPOINT}
+      AOAI_KEY: ${AOAI_KEY}
+      CHAT_DEPLOYMENT: ${CHAT_DEPLOYMENT}
+      PROMETHEUS_URL: http://localhost:9090
+  gateway:
+    <<: *svc
+    build: { context: ., dockerfile: gateway/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: api-gateway, AGENTS_URL: "http://orchestrator:8000" }
+    ports: ["8088:8000"]

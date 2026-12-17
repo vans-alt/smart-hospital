@@ -1,0 +1,88 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "MedicationDispensed",
+ "type": "object",
+ "properties": {
+  "event_id": {
+   "type": "string"
+  },
+  "event_type": {
+   "const": "MedicationDispensed"
+  },
+  "event_version": {
+   "type": "integer"
+  },
+  "occurred_at": {
+   "type": "string"
+  },
+  "producer": {
+   "type": "string"
+  },
+  "correlation_id": {
+   "type": "string"
+  },
+  "traceparent": {
+   "type": "string"
+  },
+  "patient_ref": {
+   "type": "string"
+  },
+  "data": {
+   "type": "object",
+   "properties": {
+    "prescription_id": {
+     "type": "string"
+    },
+    "patient_id": {
+     "type": "string"
+    },
+    "encounter_id": {
+     "type": "string"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "drug_id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "qty": {
+        "type": "integer"
+       },
+       "unit_price": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "drug_id",
+       "name",
+       "qty",
+       "unit_price"
+      ]
+     }
+    }
+   },
+   "required": [
+    "encounter_id",
+    "items",
+    "patient_id",
+    "prescription_id"
+   ]
+  }
+ },
+ "required": [
+  "correlation_id",
+  "data",
+  "event_id",
+  "event_type",
+  "event_version",
+  "occurred_at",
+  "patient_ref",
+  "producer",
+  "traceparent"
+ ]
+}

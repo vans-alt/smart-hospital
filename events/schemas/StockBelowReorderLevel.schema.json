@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "StockBelowReorderLevel",
+ "type": "object",
+ "properties": {
+  "event_id": {
+   "type": "string"
+  },
+  "event_type": {
+   "const": "StockBelowReorderLevel"
+  },
+  "event_version": {
+   "type": "integer"
+  },
+  "occurred_at": {
+   "type": "string"
+  },
+  "producer": {
+   "type": "string"
+  },
+  "correlation_id": {
+   "type": "string"
+  },
+  "traceparent": {
+   "type": "string"
+  },
+  "patient_ref": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "data": {
+   "type": "object",
+   "properties": {
+    "drug_id": {
+     "type": "string"
+    },
+    "category": {
+     "type": "string"
+    },
+    "level": {
+     "type": "integer"
+    },
+    "reorder_level": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "category",
+    "drug_id",
+    "level",
+    "reorder_level"
+   ]
+  }
+ },
+ "required": [
+  "correlation_id",
+  "data",
+  "event_id",
+  "event_type",
+  "event_version",
+  "occurred_at",
+  "patient_ref",
+  "producer",
+  "traceparent"
+ ]
+}

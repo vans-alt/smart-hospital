@@ -1,0 +1,16 @@
+{
+ "event_id": "1f0764d3758148989392b320abd7d6f0",
+ "event_type": "InvoiceGenerated",
+ "event_version": 1,
+ "occurred_at": "2026-12-17T10:49:48.421944+00:00",
+ "producer": "billing-service",
+ "correlation_id": "c-1943a2803d",
+ "traceparent": "00-83aaa703fda6a8059ce23e4dc4ac1aba-7a22e839121c6f6e-01",
+ "patient_ref": "p_f56e169986",
+ "data": {
+  "invoice_id": "INV-CB5F4600",
+  "patient_id": "P-1002",
+  "amount": 2000.0,
+  "kind": "ipd"
+ }
+}

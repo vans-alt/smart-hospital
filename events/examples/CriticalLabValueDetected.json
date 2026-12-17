@@ -1,0 +1,19 @@
+{
+ "event_id": "866a366ae1a64d2291b70bd906d256dd",
+ "event_type": "CriticalLabValueDetected",
+ "event_version": 1,
+ "occurred_at": "2026-12-17T10:49:15.993341+00:00",
+ "producer": "lab-service",
+ "correlation_id": "c-c97d469c19",
+ "traceparent": "00-a4dcbd32f01205a69fdbac47c8aa810a-1d4830dfdc619087-01",
+ "patient_ref": "p_9f306339e6",
+ "data": {
+  "alert_id": "CA-C0902686",
+  "order_id": "L-9ED71D00",
+  "patient_id": "P-1001",
+  "doctor_id": "D-101",
+  "test": "K",
+  "value": 6.9,
+  "flag": "critical_high"
+ }
+}

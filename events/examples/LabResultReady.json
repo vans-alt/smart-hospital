@@ -1,0 +1,24 @@
+{
+ "event_id": "25ed7486390941e6a688c56dc4ca5ca8",
+ "event_type": "LabResultReady",
+ "event_version": 1,
+ "occurred_at": "2026-12-17T10:49:15.993006+00:00",
+ "producer": "lab-service",
+ "correlation_id": "c-c97d469c19",
+ "traceparent": "00-a4dcbd32f01205a69fdbac47c8aa810a-1d4830dfdc619087-01",
+ "patient_ref": "p_9f306339e6",
+ "data": {
+  "order_id": "L-9ED71D00",
+  "patient_id": "P-1001",
+  "encounter_id": "E-7061D789",
+  "doctor_id": "D-101",
+  "result_ref": "lab/L-9ED71D00",
+  "abnormal": true,
+  "tests": [
+   {
+    "code": "K",
+    "price": 200
+   }
+  ]
+ }
+}

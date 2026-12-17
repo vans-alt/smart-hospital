@@ -1,0 +1,65 @@
+name: ci-cd
+on:
+  push: { branches: [main] }
+  pull_request:
+env:
+  ACR: ${{ vars.ACR_NAME }}
+  RG: ${{ vars.RESOURCE_GROUP }}
+  AKS: ${{ vars.AKS_NAME }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install ruff bandit pip-audit
+      - name: Lint
+        run: ruff check --select E9,F63,F7,F82 .
+      - name: Security scan (SAST)
+        run: bandit -q -r common services gateway agents -ll
+      - name: Dependency audit
+        run: pip-audit -r common/requirements.txt -r agents/requirements.txt || true
+      - name: Compose up + end-to-end scenarios
+        run: |
+          cp .env.example .env
+          docker compose up -d --build
+          for i in $(seq 60); do curl -fs localhost:8088/api/platform/health && break; sleep 5; done
+          pip install httpx==0.28.1
+          python tests/e2e/scenarios.py --base http://localhost:8088
+      - if: failure()
+        run: docker compose logs --tail 100
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production   # requires manual approval (protection rule)
+    permissions: { id-token: write, contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with: { client-id: "${{ secrets.AZURE_CLIENT_ID }}", tenant-id: "${{ secrets.AZURE_TENANT_ID }}", subscription-id: "${{ secrets.AZURE_SUBSCRIPTION_ID }}" }
+      - name: Build and push images
+        run: |
+          az acr login -n $ACR
+          TAG=${GITHUB_SHA::7}
+          for s in identity patient doctor_staff appointment emr lab pharmacy billing bed_ward notification; do
+            docker build -f services/$s/Dockerfile -t $ACR.azurecr.io/sh-${s//_/-}:$TAG . && docker push $ACR.azurecr.io/sh-${s//_/-}:$TAG; done
+          docker build -f agents/Dockerfile -t $ACR.azurecr.io/sh-agents:$TAG . && docker push $ACR.azurecr.io/sh-agents:$TAG
+          docker build -f gateway/Dockerfile -t $ACR.azurecr.io/sh-gateway:$TAG . && docker push $ACR.azurecr.io/sh-gateway:$TAG
+          echo "TAG=$TAG" >> $GITHUB_ENV
+      - name: Deploy to AKS
+        run: |
+          az aks get-credentials -g $RG -n $AKS
+          cat > infra/azure/.env <<E
+          ACR=$ACR
+          PG_PASSWORD=${{ secrets.PG_PASSWORD }}
+          SERVICE_PASSWORD=${{ secrets.SERVICE_PASSWORD }}
+          PATIENT_REF_HMAC_KEY=${{ secrets.PATIENT_REF_HMAC_KEY }}
+          PG_HOST=${{ vars.PG_HOST }}
+          E
+          bash infra/deploy.sh
+      - name: Smoke test
+        run: |
+          IP=$(kubectl -n smart-hospital get svc gateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+          pip install httpx==0.28.1 && python tests/e2e/scenarios.py --base http://$IP --only 1,3

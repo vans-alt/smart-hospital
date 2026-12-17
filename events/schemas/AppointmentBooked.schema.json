@@ -1,0 +1,77 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "AppointmentBooked",
+ "type": "object",
+ "properties": {
+  "event_id": {
+   "type": "string"
+  },
+  "event_type": {
+   "const": "AppointmentBooked"
+  },
+  "event_version": {
+   "type": "integer"
+  },
+  "occurred_at": {
+   "type": "string"
+  },
+  "producer": {
+   "type": "string"
+  },
+  "correlation_id": {
+   "type": "string"
+  },
+  "traceparent": {
+   "type": "string"
+  },
+  "patient_ref": {
+   "type": "string"
+  },
+  "data": {
+   "type": "object",
+   "properties": {
+    "appointment_id": {
+     "type": "string"
+    },
+    "patient_id": {
+     "type": "string"
+    },
+    "doctor_id": {
+     "type": "string"
+    },
+    "department": {
+     "type": "string"
+    },
+    "slot_id": {
+     "type": "string"
+    },
+    "slot": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "appointment_id",
+    "channel",
+    "department",
+    "doctor_id",
+    "patient_id",
+    "slot",
+    "slot_id"
+   ]
+  }
+ },
+ "required": [
+  "correlation_id",
+  "data",
+  "event_id",
+  "event_type",
+  "event_version",
+  "occurred_at",
+  "patient_ref",
+  "producer",
+  "traceparent"
+ ]
+}

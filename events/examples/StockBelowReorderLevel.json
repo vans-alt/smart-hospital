@@ -1,0 +1,16 @@
+{
+ "event_id": "d1c194653538437eb46e5d099ee7db2e",
+ "event_type": "StockBelowReorderLevel",
+ "event_version": 1,
+ "occurred_at": "2026-12-17T11:22:35.437364+00:00",
+ "producer": "pharmacy-service",
+ "correlation_id": "c-f51d61e048",
+ "traceparent": "00-829edac8b4680d1f618ae5bb0b1f7bec-9cefe54156c1eaad-01",
+ "patient_ref": null,
+ "data": {
+  "drug_id": "DR-WARF",
+  "category": "anticoagulant",
+  "level": 30,
+  "reorder_level": 30
+ }
+}

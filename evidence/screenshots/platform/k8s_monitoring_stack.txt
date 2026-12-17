@@ -1,0 +1,27 @@
+$ kubectl -n monitoring get pods,svc
+NAME                                          READY   STATUS    RESTARTS   AGE
+pod/alertmanager-kps-alertmanager-0           2/2     Running   0          126m
+pod/kps-grafana-7cfb6c4bf4-rn27t              3/3     Running   0          54m
+pod/kps-kube-state-metrics-756d6999b6-ggnzl   1/1     Running   0          126m
+pod/kps-operator-5f979b8b44-z89nv             1/1     Running   0          126m
+pod/kps-prometheus-node-exporter-ftchf        1/1     Running   0          126m
+pod/kps-prometheus-node-exporter-slz75        1/1     Running   0          126m
+pod/loki-0                                    2/2     Running   0          125m
+pod/prometheus-kps-prometheus-0               2/2     Running   0          126m
+pod/promtail-gclw5                            1/1     Running   0          123m
+pod/promtail-ppzj9                            1/1     Running   0          123m
+pod/tempo-0                                   1/1     Running   0          54m
+
+NAME                                   TYPE           CLUSTER-IP     EXTERNAL-IP       PORT(S)                                                                                                   AGE
+service/alertmanager-operated          ClusterIP      None           <none>            9093/TCP,9094/TCP,9094/UDP                                                                                126m
+service/kps-alertmanager               ClusterIP      10.0.255.163   <none>            9093/TCP,8080/TCP                                                                                         126m
+service/kps-grafana                    LoadBalancer   10.0.237.4     135.235.189.158   80:32205/TCP                                                                                              126m
+service/kps-kube-state-metrics         ClusterIP      10.0.40.174    <none>            8080/TCP                                                                                                  126m
+service/kps-operator                   ClusterIP      10.0.85.167    <none>            443/TCP                                                                                                   126m
+service/kps-prometheus                 ClusterIP      10.0.171.82    <none>            9090/TCP,8080/TCP                                                                                         126m
+service/kps-prometheus-node-exporter   ClusterIP      10.0.145.150   <none>            9100/TCP                                                                                                  126m
+service/loki                           ClusterIP      10.0.131.161   <none>            3100/TCP,9095/TCP                                                                                         125m
+service/loki-headless                  ClusterIP      None           <none>            3100/TCP                                                                                                  125m
+service/loki-memberlist                ClusterIP      None           <none>            7946/TCP                                                                                                  125m
+service/prometheus-operated            ClusterIP      None           <none>            9090/TCP                                                                                                  126m
+service/tempo                          ClusterIP      10.0.225.137   <none>            6831/UDP,6832/UDP,3200/TCP,14268/TCP,14250/TCP,9411/TCP,55680/TCP,55681/TCP,4317/TCP,4318/TCP,55678/TCP   123m

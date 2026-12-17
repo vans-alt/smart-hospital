@@ -1,0 +1,18 @@
+collecting ... collected 14 items
+
+tests/unit/test_guardrails_privacy.py::test_red_flag_chest_pain PASSED   [  7%]
+tests/unit/test_guardrails_privacy.py::test_red_flag_from_vitals PASSED  [ 14%]
+tests/unit/test_guardrails_privacy.py::test_no_red_flag_for_mild_symptoms PASSED [ 21%]
+tests/unit/test_guardrails_privacy.py::test_injection_detected PASSED    [ 28%]
+tests/unit/test_guardrails_privacy.py::test_normal_text_not_injection PASSED [ 35%]
+tests/unit/test_guardrails_privacy.py::test_diagnosis_language_blocked PASSED [ 42%]
+tests/unit/test_guardrails_privacy.py::test_booking_language_allowed PASSED [ 50%]
+tests/unit/test_guardrails_privacy.py::test_other_patient_reference_blocked PASSED [ 57%]
+tests/unit/test_guardrails_privacy.py::test_own_patient_reference_allowed PASSED [ 64%]
+tests/unit/test_guardrails_privacy.py::test_tool_allow_list PASSED       [ 71%]
+tests/unit/test_guardrails_privacy.py::test_pii_masked PASSED            [ 78%]
+tests/unit/test_guardrails_privacy.py::test_patient_ref_is_stable_pseudonym PASSED [ 85%]
+tests/unit/test_guardrails_privacy.py::test_phone_masked PASSED          [ 92%]
+tests/unit/test_guardrails_privacy.py::test_rag_retrieves_cited_section PASSED [100%]
+
+============================= 14 passed in 0.47s ==============================

@@ -1,0 +1,18 @@
+{
+ "event_id": "eef0c3560732440b9df6eb8cb2880111",
+ "event_type": "PatientAdmitted",
+ "event_version": 1,
+ "occurred_at": "2026-12-17T10:49:37.526074+00:00",
+ "producer": "bed-ward-service",
+ "correlation_id": "c-bb6642177e",
+ "traceparent": "00-bf2128c1106ace8b92fe83816248a16f-2e10c1470bc2a727-01",
+ "patient_ref": "p_f56e169986",
+ "data": {
+  "admission_id": "ADM-652FF5C2",
+  "patient_id": "P-1002",
+  "bed_id": "GA-09",
+  "ward_id": "general_a",
+  "rate_per_day": 2000.0,
+  "admitted_at": "2026-12-17T10:49:37.522054+00:00"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "EncounterClosed",
+ "type": "object",
+ "properties": {
+  "event_id": {
+   "type": "string"
+  },
+  "event_type": {
+   "const": "EncounterClosed"
+  },
+  "event_version": {
+   "type": "integer"
+  },
+  "occurred_at": {
+   "type": "string"
+  },
+  "producer": {
+   "type": "string"
+  },
+  "correlation_id": {
+   "type": "string"
+  },
+  "traceparent": {
+   "type": "string"
+  },
+  "patient_ref": {
+   "type": "string"
+  },
+  "data": {
+   "type": "object",
+   "properties": {
+    "encounter_id": {
+     "type": "string"
+    },
+    "patient_id": {
+     "type": "string"
+    },
+    "department": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "services": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "doctor_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "department",
+    "doctor_id",
+    "encounter_id",
+    "kind",
+    "patient_id",
+    "services"
+   ]
+  }
+ },
+ "required": [
+  "correlation_id",
+  "data",
+  "event_id",
+  "event_type",
+  "event_version",
+  "occurred_at",
+  "patient_ref",
+  "producer",
+  "traceparent"
+ ]
+}

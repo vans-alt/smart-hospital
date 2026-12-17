@@ -1,0 +1,20 @@
+{
+ "event_id": "401c1fca93264ba0966342651f0012da",
+ "event_type": "PatientCheckedIn",
+ "event_version": 1,
+ "occurred_at": "2026-12-17T10:53:23.657879+00:00",
+ "producer": "appointment-service",
+ "correlation_id": "c-92d0a1640d",
+ "traceparent": "00-e7d5498814be2bfc6ca183bdac93db77-c626c1d4f9ea3eae-01",
+ "patient_ref": "p_8471986a58",
+ "data": {
+  "appointment_id": "A-EC7CFFF8",
+  "patient_id": "P-1011",
+  "doctor_id": "D-101",
+  "department": "general_medicine",
+  "slot_id": "S-D-101-202612171100",
+  "slot": "2026-12-17T11:00",
+  "channel": "reception",
+  "time": "2026-12-17T10:53:23.657801+00:00"
+ }
+}

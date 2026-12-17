@@ -1,0 +1,2 @@
+$ kubectl -n monitoring get prometheusrule smart-hospital -o jsonpath={range .spec.groups[*].rules[*]}{.alert}{.record}{'\n'}{end}
+error: error parsing jsonpath {range, unclosed action
